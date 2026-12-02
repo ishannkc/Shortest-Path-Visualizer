@@ -13,6 +13,7 @@ if ROOT_DIR not in sys.path:
 from algorithms.bellman_ford import bellman_ford
 from algorithms.dijkstra import dijkstra
 from backend.graph_builder import load_graph, load_vehicle_graph, load_vehicle_edge_list, load_graph_data, PARKING_NODES
+from backend.vehicle_routing import find_vehicle_path, visualize_vehicle_path
 
 
 app = Flask(__name__)
@@ -43,44 +44,6 @@ def get_nodes():
 	return jsonify(NODES)
 
 
-def find_vehicle_path(src, dst):
-	direct = dijkstra(VEHICLE_ADJ_LIST, src, dst)
-	if direct["distance"] >= 0:
-		return {
-			"path": direct["path"],
-			"distance": direct["distance"],
-			"parking": None,
-			"drive_distance": direct["distance"],
-			"walk_distance": 0,
-			"drive_path": direct["path"],
-			"walk_path": [],
-		}
-
-	best = {"path": [], "distance": -1, "parking": None, "drive_path": [], "walk_path": []}
-
-	for parking in PARKING_NODES:
-		drive = dijkstra(VEHICLE_ADJ_LIST, src, parking)
-		if drive["distance"] < 0:
-			continue
-		walk = dijkstra(ADJ_LIST, parking, dst)
-		if walk["distance"] < 0:
-			continue
-		total = round(drive["distance"] + walk["distance"], 4)
-		if best["distance"] < 0 or walk["distance"] < best.get("walk_distance", float("inf")):
-			combined_path = drive["path"] + walk["path"][1:]
-			best = {
-				"path": combined_path,
-				"distance": total,
-				"parking": parking,
-				"drive_distance": drive["distance"],
-				"walk_distance": walk["distance"],
-				"drive_path": drive["path"],
-				"walk_path": walk["path"],
-			}
-
-	return best
-
-
 @app.get("/shortest-path")
 def get_shortest_path():
 	src = request.args.get("src")
@@ -96,7 +59,14 @@ def get_shortest_path():
 		return jsonify({"error": f"Invalid node name: {dst}"}), 400
 
 	if mode == "vehicle":
-		result = find_vehicle_path(src, dst)
+		result = find_vehicle_path(
+			src,
+			dst,
+			dijkstra=dijkstra,
+			walking_adj_list=ADJ_LIST,
+			vehicle_adj_list=VEHICLE_ADJ_LIST,
+			parking_nodes=PARKING_NODES,
+		)
 		return jsonify({"vehicle": result})
 
 	d_result = dijkstra(ADJ_LIST, src, dst)
@@ -108,45 +78,6 @@ def _run_algorithm(algorithm, adj_list, edge_list, nodes, src, dst):
 	if algorithm == "dijkstra":
 		return dijkstra(adj_list, src, dst)
 	return bellman_ford(edge_list, nodes, src, dst)
-
-
-def visualize_vehicle_path(src, dst, algorithm):
-	direct = _run_algorithm(algorithm, VEHICLE_ADJ_LIST, VEHICLE_EDGE_LIST, NODES, src, dst)
-	if direct.get("path") and direct.get("distance", -1) >= 0:
-		return direct
-
-	best = None
-	for parking in PARKING_NODES:
-		drive = _run_algorithm(algorithm, VEHICLE_ADJ_LIST, VEHICLE_EDGE_LIST, NODES, src, parking)
-		if not drive.get("path") or drive.get("distance", -1) < 0:
-			continue
-
-		walk = _run_algorithm(algorithm, ADJ_LIST, EDGE_LIST, NODES, parking, dst)
-		if not walk.get("path") or walk.get("distance", -1) < 0:
-			continue
-
-		if best is None or walk["distance"] < best["walk_distance"]:
-			best = {
-				"path": drive["path"] + walk["path"][1:],
-				"distance": round(drive["distance"] + walk["distance"], 4),
-				"steps": drive["steps"] + walk["steps"],
-				"visited_nodes": drive["visited_nodes"] + walk["visited_nodes"],
-				"explored_edges": drive["explored_edges"] + walk["explored_edges"],
-				"step_edges": drive["step_edges"] + walk["step_edges"],
-				"parking": parking,
-				"drive_distance": drive["distance"],
-				"walk_distance": walk["distance"],
-				"drive_path": drive["path"],
-				"walk_path": walk["path"],
-			}
-
-	if best:
-		return best
-
-	return {
-		"path": [], "distance": -1, "steps": 0,
-		"visited_nodes": [], "explored_edges": [], "step_edges": [],
-	}
 
 
 @app.get("/visualize")
@@ -167,7 +98,18 @@ def get_visualization():
 		return jsonify({"error": f"Invalid node name: {dst}"}), 400
 
 	if mode == "vehicle":
-		result = visualize_vehicle_path(src, dst, algorithm)
+		result = visualize_vehicle_path(
+			src,
+			dst,
+			algorithm,
+			run_algorithm=_run_algorithm,
+			vehicle_adj_list=VEHICLE_ADJ_LIST,
+			vehicle_edge_list=VEHICLE_EDGE_LIST,
+			walking_adj_list=ADJ_LIST,
+			walking_edge_list=EDGE_LIST,
+			nodes=NODES,
+			parking_nodes=PARKING_NODES,
+		)
 	elif algorithm == "dijkstra":
 		result = dijkstra(ADJ_LIST, src, dst)
 	elif algorithm == "bellman_ford":
