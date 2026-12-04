@@ -4,8 +4,11 @@ import heapq
 def dijkstra(adj_list, source, destination):
 	if source not in adj_list or destination not in adj_list:
 		return {
-			"path": [], "distance": -1, "steps": 0,
-			"visited_nodes": [], "explored_edges": [],
+			"path": [],
+			"distance": -1,
+			"steps": 0,
+			"visited_nodes": [],
+			"explored_edges": [],
 		}
 
 	dist = {node: float("inf") for node in adj_list}
@@ -19,7 +22,7 @@ def dijkstra(adj_list, source, destination):
 	steps = 0
 
 	while heap:
-		cost, node = heapq.heappop(heap)
+		_cost, node = heapq.heappop(heap)
 		if node in visited_set:
 			continue
 		visited_set.add(node)
@@ -41,8 +44,11 @@ def dijkstra(adj_list, source, destination):
 
 	if dist[destination] == float("inf"):
 		return {
-			"path": [], "distance": -1, "steps": 0,
-			"visited_nodes": visited_nodes, "explored_edges": explored_edges,
+			"path": [],
+			"distance": -1,
+			"steps": 0,
+			"visited_nodes": visited_nodes,
+			"explored_edges": explored_edges,
 			"step_edges": step_edges,
 		}
 
@@ -56,8 +62,11 @@ def dijkstra(adj_list, source, destination):
 
 	if not path or path[-1] != source:
 		return {
-			"path": [], "distance": -1, "steps": 0,
-			"visited_nodes": visited_nodes, "explored_edges": explored_edges,
+			"path": [],
+			"distance": -1,
+			"steps": 0,
+			"visited_nodes": visited_nodes,
+			"explored_edges": explored_edges,
 			"step_edges": step_edges,
 		}
 

@@ -2,3 +2,9 @@ __pycache__/
 *.pyc
 .env
 instructions.md
+distance/
+.venv/
+.pytest_cache/
+.claude/
+description.md
+.ruff_cache/

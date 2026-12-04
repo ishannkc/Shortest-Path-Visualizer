@@ -92,6 +92,53 @@ The app runs at:
 
 - http://127.0.0.1:5000/
 
+### 4) Run with Docker (optional)
+
+No virtual environment is needed for this path. Build the image from the repo root:
+
+```powershell
+docker build -t shortest-path-visualizer .
+```
+
+Run the container:
+
+```powershell
+docker run --rm -p 5000:5000 shortest-path-visualizer
+```
+
+The app runs at http://127.0.0.1:5000/.
+
+To use a different host port, change the left side of `-p`, for example `-p 8080:5000`.
+The container reads the `PORT` environment variable, so `docker run --rm -e PORT=8080 -p 8080:8080 shortest-path-visualizer` also works. The image is defined by the `Dockerfile` and `.dockerignore` in the repo root.
+
+## Formatting
+
+Python code is formatted with [Ruff](https://docs.astral.sh/ruff/), which is installed with the project dependencies:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+Format the code in place:
+
+```powershell
+python -m ruff format .
+```
+
+Check formatting without changing files:
+
+```powershell
+python -m ruff format --check .
+```
+
+Check linting:
+
+```powershell
+python -m ruff check .
+```
+
+Formatting rules live in `pyproject.toml` (tab indentation, 100-character lines). Ruff skips `.venv`, `distance/`, and cache directories via `.gitignore`.
+
 ## API Endpoints
 
 | Method | Endpoint | Description |

@@ -1,0 +1,13 @@
+.git
+.github
+.venv
+.pytest_cache
+__pycache__
+*.pyc
+.claude
+tests
+assets
+description.md
+.ruff_cache
+run.ps1
+distance

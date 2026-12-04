@@ -3,7 +3,6 @@ import unittest
 from algorithms.bellman_ford import bellman_ford
 from algorithms.dijkstra import dijkstra
 
-
 NODES = ["A", "B", "C", "D", "E"]
 
 ADJ_LIST = {

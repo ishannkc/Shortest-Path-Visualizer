@@ -1,6 +1,4 @@
-def find_vehicle_path(
-	src, dst, *, dijkstra, walking_adj_list, vehicle_adj_list, parking_nodes
-):
+def find_vehicle_path(src, dst, *, dijkstra, walking_adj_list, vehicle_adj_list, parking_nodes):
 	direct = dijkstra(vehicle_adj_list, src, dst)
 	if direct["distance"] >= 0:
 		return {
@@ -85,6 +83,10 @@ def visualize_vehicle_path(
 		return best
 
 	return {
-		"path": [], "distance": -1, "steps": 0,
-		"visited_nodes": [], "explored_edges": [], "step_edges": [],
+		"path": [],
+		"distance": -1,
+		"steps": 0,
+		"visited_nodes": [],
+		"explored_edges": [],
+		"step_edges": [],
 	}
