@@ -12,7 +12,13 @@ if ROOT_DIR not in sys.path:
 
 from algorithms.bellman_ford import bellman_ford
 from algorithms.dijkstra import dijkstra
-from backend.graph_builder import load_graph, load_vehicle_graph, load_vehicle_edge_list, load_graph_data, PARKING_NODES
+from backend.graph_builder import (
+	load_graph,
+	load_vehicle_graph,
+	load_vehicle_edge_list,
+	load_graph_data,
+	PARKING_NODES,
+)
 from backend.vehicle_routing import find_vehicle_path, visualize_vehicle_path
 
 

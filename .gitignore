@@ -7,3 +7,4 @@ distance/
 .pytest_cache/
 .claude/
 description.md
+.ruff_cache/

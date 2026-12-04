@@ -8,5 +8,6 @@ __pycache__
 tests
 assets
 description.md
+.ruff_cache
 run.ps1
 distance

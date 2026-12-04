@@ -1,8 +1,12 @@
 def bellman_ford(edge_list, nodes, source, destination):
 	if source not in nodes or destination not in nodes:
 		return {
-			"path": [], "distance": -1, "steps": 0,
-			"negative_cycle": False, "visited_nodes": [], "explored_edges": [],
+			"path": [],
+			"distance": -1,
+			"steps": 0,
+			"negative_cycle": False,
+			"visited_nodes": [],
+			"explored_edges": [],
 			"step_edges": [],
 		}
 
@@ -37,16 +41,24 @@ def bellman_ford(edge_list, nodes, source, destination):
 	for u, v, weight in edge_list:
 		if dist[u] != float("inf") and dist[u] + weight < dist[v]:
 			return {
-				"path": [], "distance": -1, "steps": steps,
-				"negative_cycle": True, "visited_nodes": visited_nodes,
-				"explored_edges": explored_edges, "step_edges": step_edges,
+				"path": [],
+				"distance": -1,
+				"steps": steps,
+				"negative_cycle": True,
+				"visited_nodes": visited_nodes,
+				"explored_edges": explored_edges,
+				"step_edges": step_edges,
 			}
 
 	if dist[destination] == float("inf"):
 		return {
-			"path": [], "distance": -1, "steps": steps,
-			"negative_cycle": False, "visited_nodes": visited_nodes,
-			"explored_edges": explored_edges, "step_edges": step_edges,
+			"path": [],
+			"distance": -1,
+			"steps": steps,
+			"negative_cycle": False,
+			"visited_nodes": visited_nodes,
+			"explored_edges": explored_edges,
+			"step_edges": step_edges,
 		}
 
 	path = []
@@ -59,9 +71,13 @@ def bellman_ford(edge_list, nodes, source, destination):
 
 	if not path or path[-1] != source:
 		return {
-			"path": [], "distance": -1, "steps": steps,
-			"negative_cycle": False, "visited_nodes": visited_nodes,
-			"explored_edges": explored_edges, "step_edges": step_edges,
+			"path": [],
+			"distance": -1,
+			"steps": steps,
+			"negative_cycle": False,
+			"visited_nodes": visited_nodes,
+			"explored_edges": explored_edges,
+			"step_edges": step_edges,
 		}
 
 	path.reverse()

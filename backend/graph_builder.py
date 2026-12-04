@@ -121,7 +121,21 @@ def load_vehicle_edge_list():
 	return edge_list
 
 
-PARKING_NODES = ["Parking 1", "Parking 2", "Parking 3", "Mechanical Workshop", "NTIC Research Center", "Boys Hostel", "Block 9", "Civil Engineering Block", "Pharmacy Block", "Mesh Canteen", "Buspark", "Environment Block", "School of Law"]
+PARKING_NODES = [
+	"Parking 1",
+	"Parking 2",
+	"Parking 3",
+	"Mechanical Workshop",
+	"NTIC Research Center",
+	"Boys Hostel",
+	"Block 9",
+	"Civil Engineering Block",
+	"Pharmacy Block",
+	"Mesh Canteen",
+	"Buspark",
+	"Environment Block",
+	"School of Law",
+]
 
 
 def load_graph_data():
