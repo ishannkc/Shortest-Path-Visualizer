@@ -22,7 +22,7 @@ def dijkstra(adj_list, source, destination):
 	steps = 0
 
 	while heap:
-		cost, node = heapq.heappop(heap)
+		_cost, node = heapq.heappop(heap)
 		if node in visited_set:
 			continue
 		visited_set.add(node)

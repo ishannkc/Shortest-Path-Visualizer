@@ -13,14 +13,13 @@ if ROOT_DIR not in sys.path:
 from algorithms.bellman_ford import bellman_ford
 from algorithms.dijkstra import dijkstra
 from backend.graph_builder import (
-	load_graph,
-	load_vehicle_graph,
-	load_vehicle_edge_list,
-	load_graph_data,
 	PARKING_NODES,
+	load_graph,
+	load_graph_data,
+	load_vehicle_edge_list,
+	load_vehicle_graph,
 )
 from backend.vehicle_routing import find_vehicle_path, visualize_vehicle_path
-
 
 app = Flask(__name__)
 CORS(app)
@@ -127,4 +126,4 @@ def get_visualization():
 
 
 if __name__ == "__main__":
-	app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
+	app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "5000")))

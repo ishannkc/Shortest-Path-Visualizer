@@ -33,8 +33,7 @@ def bellman_ford(edge_list, nodes, source, destination):
 				round_edges.append([u, v])
 				updated.add(v)
 				steps += 1
-		for node in updated:
-			visited_nodes.append(node)
+		visited_nodes.extend(updated)
 		if round_edges:
 			step_edges.append(round_edges)
 

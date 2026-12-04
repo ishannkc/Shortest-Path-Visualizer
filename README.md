@@ -131,6 +131,12 @@ Check formatting without changing files:
 python -m ruff format --check .
 ```
 
+Check linting:
+
+```powershell
+python -m ruff check .
+```
+
 Formatting rules live in `pyproject.toml` (tab indentation, 100-character lines). Ruff skips `.venv`, `distance/`, and cache directories via `.gitignore`.
 
 ## API Endpoints
