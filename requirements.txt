@@ -2,3 +2,4 @@ Flask>=3.0,<4.0
 Flask-Cors>=4.0,<6.0
 networkx>=3.0,<4.0
 ruff==0.17.6
+pytest==9.2.0
